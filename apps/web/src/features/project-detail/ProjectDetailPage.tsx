@@ -32,7 +32,7 @@ export function ProjectDetailPage({
           <ol className="flex min-w-0 items-center gap-1 text-[13px]">
             <li className="shrink-0">
               <Link
-                href="/"
+                href="/projects"
                 className="rounded-md px-1.5 py-1 font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70"
               >
                 Projects
@@ -53,7 +53,7 @@ export function ProjectDetailPage({
           <ProjectDeleteButton
             projectId={project.id}
             projectName={project.name}
-            onDeleted={() => router.push("/")}
+            onDeleted={() => router.push("/projects")}
           />
         )}
       </div>

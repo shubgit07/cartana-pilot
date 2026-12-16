@@ -6,6 +6,7 @@ import { useParams, usePathname, useSearchParams } from "next/navigation";
 import {
   ChevronDown,
   FolderGit2,
+  GitPullRequest,
   Layers,
   ListChecks,
   Plus,
@@ -14,6 +15,7 @@ import {
 } from "lucide-react";
 import { CartanaLogo } from "./CartanaLogo";
 import { useProject } from "@/hooks/api";
+import { isDemoMode } from "@/lib/api/demo-store";
 import type { NavigationTab } from "@/lib/constants";
 import { cn } from "@/lib/cn";
 
@@ -72,6 +74,11 @@ export function Sidebar() {
   const params = useParams<{ id?: string }>();
   const projectId = params?.id;
   const onProjects = pathname === "/projects";
+  const [demoMode, setDemoMode] = React.useState(false);
+
+  React.useEffect(() => {
+    setDemoMode(isDemoMode());
+  }, []);
 
   return (
     <nav aria-label="Primary" className="flex h-full flex-col gap-1 overflow-y-auto px-1 py-2">
@@ -121,6 +128,10 @@ export function Sidebar() {
           <Layers className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           <span className="truncate">Projects</span>
         </Link>
+        <Link href="/dashboard?demo=1" className={rowClass(false)}>
+          <GitPullRequest className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <span className="truncate">PR review demo</span>
+        </Link>
       </div>
 
       {/* Open project */}
@@ -141,7 +152,9 @@ export function Sidebar() {
       )}
 
       <div className="mt-auto flex items-center gap-2 px-1 pt-3">
-        <span className="truncate text-[11px] text-muted-foreground">Local MVP · No login</span>
+        <span className="truncate text-[11px] text-muted-foreground">
+          {demoMode ? "Demo mode · Sample data" : "Local MVP · No login"}
+        </span>
       </div>
     </nav>
   );
