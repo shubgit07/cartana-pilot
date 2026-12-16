@@ -1,18 +1,10 @@
+import { handleDemoForm, handleDemoRequest, isDemoMode } from "./demo-store";
+import { ApiError } from "./errors";
+
 const BASE_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/$/, "") || "http://localhost:4000";
 
-export class ApiError extends Error {
-  status: number;
-  code: string;
-  details?: unknown;
-  constructor(status: number, code: string, message: string, details?: unknown) {
-    super(message);
-    this.name = "ApiError";
-    this.status = status;
-    this.code = code;
-    this.details = details;
-  }
-}
+export { ApiError };
 
 export type Json = unknown;
 
@@ -30,6 +22,9 @@ async function readErrorBody(res: Response): Promise<ErrorBody | null> {
 }
 
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
+  if (isDemoMode()) {
+    return handleDemoRequest<T>(path, init);
+  }
   const res = await fetch(`${BASE_URL}${path}`, {
     ...init,
     headers: {
@@ -49,6 +44,9 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
 }
 
 async function requestForm<T>(path: string, form: FormData): Promise<T> {
+  if (isDemoMode()) {
+    return handleDemoForm<T>(path, form);
+  }
   const res = await fetch(`${BASE_URL}${path}`, { method: "POST", body: form });
   if (res.status === 204) return undefined as T;
   if (!res.ok) {
